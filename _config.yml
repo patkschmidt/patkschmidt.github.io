@@ -7,7 +7,7 @@ title: Patrick Schmidt
 description: Notes from underground
 
 # Set defualt image for social cards
-image: /assets/images/pks-social-card.png
+image: "/assets/images/pks-social-card.png"
 
 # set url
 url: "https://patkschmidt.github.io"
