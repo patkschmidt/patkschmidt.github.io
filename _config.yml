@@ -3,6 +3,15 @@
 # Give your site a name
 title: Patrick Schmidt
 
+# Set meta description for search and social
+description: Notes from underground
+
+# Set defualt image for social cards
+image: /assets/images/pks-social-card.png
+
+# set url
+url: "https://patkschmidt.github.io"
+
 # set up clean urls (without '.html')
 permalink: /:title
 
