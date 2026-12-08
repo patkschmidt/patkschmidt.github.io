@@ -1,0 +1,108 @@
+Ratios (measured)
+==============================
+
+exRatio = .5 (locked)
+capRatio = ~.788234375
+40CplRatio = 21.125
+60CplRatio = 32
+66CplRatio = 34
+
+lhRatio = capRatio * 2 (totally subjective)
+        = 1.57646875
+
+
+Minimum x-heights (measured)
+==============================
+
+minMobleExPx = ~6.7
+minDesktopExPx = ~10.4
+
+
+Font sizes (derived)
+==============================
+
+minMobileFsPx = minMobileExPx / exRatio
+        = 6.7 / .5
+        = 13.4
+
+minMobileLhPx = minMobileFsPx * lhRatio
+             = 13.4 * 1.57646875
+             = 21.12468125
+
+adjMinMoblieLhPx = ⌈minMobileLhPx⌉
+              = ⌈21.12468125⌉
+              = 22
+
+adjMinMobileFsPx = adjMinMoblieLhPx / lhRatio
+                 = 22 / 1.57646875
+                 = 13.955240153
+
+minDesktopFsPx = minDesktopExPx / exRatio
+          = 10.4 / .5
+          = 20.8
+
+minDesktopLhPx = minDesktopFsPx * lhRatio
+               = 20.8 * 1.57646875
+               = 32.79055
+
+adjMinDesktopLhPx = ⌈minDesktopLhPx⌉
+                  = ⌈32.79055⌉
+                  = 33
+
+adjMinDesktopFsPx = adjMinDesktopLhPx / lhRatio
+                  = 33 / 1.57646875
+                  = 20.9328602295
+
+
+Text column width (derived)
+==============================
+
+minTextColWidthPx = adjMinMobileFsPx * 40CplRatio
+                  = 13.955240153 * 21.125
+                  = 294.8044482321
+
+minTextColWidthPx@desktop = adjMinDesktopFsPx * 40CplRatio
+                          = 20.9328602295 * 21.125
+                          = 442.2066723482
+
+idealTextColWidthPx = adjMinDesktopFsPx * 60CplRatio
+                    = 20.9328602295 * 32
+                    = 669.851527344
+
+
+Inline padding (subjective)
+==============================
+
+minInlinePaddingPx = adjMinMoblieLhPx * .75
+                   = 22 * .75
+                   = 16.5
+
+idealInlinePaddingPx = adjMinDesktopLhPx
+                     = 33
+
+
+Stacked layout viewport widths (derived)
+==============================
+
+minStackedLayoutVwPx = minTextColWidthPx + 2 * minInlinePaddingPx
+                     = 294.8044482321 + 2 * 16.5
+                     = 327.8044482321
+
+idealStackedLayoutVwPx = idealTextColWidthPx + 2 * idealInlinePaddingPx
+                       = 669.851527344 + 2 * 33
+                       = 735.851527344
+
+
+Column viewport widths (derived)
+==============================
+
+numCol = 3
+numSpan = 2
+
+minThreeColVwPx = (minTextColWidthPx@desktop - idealInlinePaddingPx) / numSpan * numCol + idealInlinePaddingPx * (numCol + 1)
+                = (442.2066723482 - 33) / 2 * 3 + 33 * (3 + 1)
+                = 745.8100085223
+
+maxThreeColVwPx = (idealTextColWidthPx - idealInlinePaddingPx) / numSpan * numCol + idealInlinePaddingPx * (numCol + 1)
+                = (669.851527344 - 33) / 2 * 3 + 33 * (3 + 1)
+                = 1087.277291016
