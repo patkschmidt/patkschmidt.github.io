@@ -12,7 +12,7 @@ Nick is a *semiotic* gifter – for him, a good gift fits within the receiver’
 
 Dad is a *utilitarian* or *rational* gifter – for him, a good gift is useful to the receiver.
 
-In thoery, gifts that feel especially meaningful happen on those rare occasions when the philosophies of the gifter and giftee intersect.
+In theory, gifts that feel especially meaningful happen on those rare occasions when the philosophies of the gifter and giftee intersect.
 
 <!-- Like, I try to give gifts I’d like to recieve, too. But, failing that, I tend to adopt the giftee’s philosophy, like getting Nick books that flatter his self-image. -->
 
