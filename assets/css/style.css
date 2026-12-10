@@ -31,11 +31,9 @@
 /*Base*/
 
 h1, h2, h3 {
+    hyphens: none;
     font: inherit;
     text-wrap: balance;
-    /*text-decoration: underline;
-    text-underline-position: below;
-    text-underline-offset: .2em;*/
 }
 
 img {
@@ -67,6 +65,22 @@ a {
 a:hover,
 a:focus-visible {
     color: rgb(var(--ink-warm) / .32);
+}
+
+sup {
+  font-size: .8em;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.6em;
+}
+
+@supports (font-variant-position: super) {
+  sup {
+    font-size: inherit;
+    font-variant-position: super;
+    top: 0;
+  }
 }
 
 /*Globals*/
@@ -117,6 +131,8 @@ h2 a{
     text-decoration: none;
 }
 
+/* Prose spacing */
+
 article {
     hyphens: auto;
 }
@@ -131,11 +147,54 @@ article h2 + time {
     padding-top: 0;
 }
 
-article > ul {
+article ul {
     list-style-type: none;
 }
 
-article li {
+article ul > li {
     padding-inline-start: 1lh;
     text-indent: -1lh;
+}
+
+article ol {
+    list-style: none;
+}
+
+article ol > li {
+    counter-increment: list-item;
+}
+
+article ol > li::before {
+    float: left;
+    content: counter(list-item);
+    width: 1lh;
+}
+
+/* Github/jekyll footnotes */
+
+a.footnote {
+    text-decoration: none;
+    padding-inline: 0.125em;
+}
+
+a.reversefootnote {
+    text-decoration: none;
+    color: rgb(var(--ink-warm) / 0.32);
+    vertical-align: -.25em;
+    padding-inline: .2em;
+    line-height: 0;
+}
+
+a.reversefootnote:hover {
+    color: inherit;
+}
+
+.footnotes {
+    font-size: .8181818182em;
+    line-height: 2cap;
+    padding-block-start: 2.1em; /* eyeballing it to align with body copy x-height */
+}
+
+.footnotes  li::before {
+    width: calc(1lh * 1/.8181818182);
 }

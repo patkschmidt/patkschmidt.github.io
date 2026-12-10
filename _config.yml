@@ -12,6 +12,9 @@ url: "https://patkschmidt.github.io"
 # set up clean urls (without '.html')
 permalink: /:title
 
+kramdown:
+  footnote_backlink: "&#8617;&#65038;" # Forces text-style ↩︎ instead of ↩️
+
 defaults:
   # give everything in /posts the `post` layout
   - scope:
